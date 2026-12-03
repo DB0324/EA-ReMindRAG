@@ -1,0 +1,8 @@
+arm,correct_on_99,accuracy_if_missing_wrong_pct,accuracy_if_missing_correct_pct
+dense3,56,56,57
+dense5,58,58,59
+ea_remindrag,59,59,60
+full_context,53,53,54
+graph3,58,58,59
+graph_memory_original,59,59,60
+remindrag_r2,70,70,71

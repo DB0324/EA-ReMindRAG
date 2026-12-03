@@ -1,0 +1,8 @@
+arm,mean_dense_ms,mean_ranking_ms,mean_answer_ms,median_answer_ms
+dense3,2809.021,0.049,5538.418,1537.834
+dense5,2809.021,0.039,5139.428,1510.112
+ea_remindrag,2809.021,0.978,5243.882,1428.05
+full_context,2809.021,0.001,5211.056,1639.901
+graph3,2809.021,1.062,6596.764,1504.634
+graph_memory_original,2809.021,1.07,5242.57,1428.05
+remindrag_r2,2809.021,1.361,,

@@ -1,0 +1,41 @@
+from __future__ import annotations
+import os, time, uuid
+from dataclasses import dataclass
+from typing import Any
+
+@dataclass
+class Completion:
+    text: str; usage: dict[str, Any] | None; request_id: str; latency_ms: float
+
+class OpenAIAdapter:
+    """Instrumented OpenAI-compatible client; no provider fallback is attempted."""
+    def __init__(self, settings: dict, retries: int = 3):
+        self.settings, self.retries = settings, retries
+        self.base_url = settings['base_url']; self.model = settings['name']
+        self.api_key = os.getenv(settings.get('api_key_env',''), 'not-needed')
+        try:
+            from openai import OpenAI
+            self.client = OpenAI(base_url=self.base_url, api_key=self.api_key)
+        except ImportError as e: raise RuntimeError('Install openai to use endpoint generation') from e
+
+    def complete(self, messages, *, stage='generation', max_tokens=256) -> Completion:
+        last = None
+        for attempt in range(1, self.retries + 1):
+            started = time.monotonic(); rid = str(uuid.uuid4())
+            try:
+                kwargs = dict(model=self.model, messages=messages, temperature=self.settings.get('temperature',0), max_tokens=max_tokens)
+                # vLLM accepts chat_template_kwargs; Ollama exposes thinking through its
+                # native options and rejects unknown OpenAI extra fields.
+                base = self.base_url.lower()
+                if self.settings.get('enable_thinking') is False and ('vllm' in base or ':8000' in base):
+                    kwargs['extra_body'] = {'chat_template_kwargs': {'enable_thinking': False}}
+                if self.settings.get('provider') == 'ollama' and self.settings.get('enable_thinking') is False:
+                    kwargs['extra_body'] = {'think': False}
+                r = self.client.chat.completions.create(**kwargs)
+                usage = r.usage.model_dump() if getattr(r, 'usage', None) and hasattr(r.usage, 'model_dump') else (dict(r.usage) if getattr(r,'usage',None) else None)
+                return Completion((r.choices[0].message.content or '').strip(), usage, rid, (time.monotonic()-started)*1000)
+            except Exception as e:
+                last = e
+                if attempt < self.retries: time.sleep(min(2 ** (attempt-1), 8))
+        raise RuntimeError(f'{stage} failed after {self.retries} attempts: {last}')
+

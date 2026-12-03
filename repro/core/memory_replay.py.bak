@@ -1,0 +1,22 @@
+from __future__ import annotations
+import numpy as np
+from repro.state import positive_update, negative_update
+
+def normalize(v):
+    v=np.asarray(v,dtype=np.float32); n=np.linalg.norm(v); return v/n if n else v
+
+def update_edges(graph, edge_ids, query_vector, effective=True):
+    u=normalize(query_vector); wanted=set(edge_ids)
+    for edge in graph.get('edges',[]):
+        if edge['id'] in wanted:
+            v=np.asarray(edge.get('embedding',[]),dtype=np.float32)
+            edge['embedding']=(positive_update(v,u) if effective else negative_update(v,u)).tolist()
+
+def replay_edges(graph, query_vector, threshold=0.0, max_edges=32):
+    u=normalize(query_vector); scored=[]
+    for e in graph.get('edges',[]):
+        v=np.asarray(e.get('embedding',[]),dtype=np.float32)
+        if not len(v): continue
+        score=float(np.dot(v,u))
+        if score > threshold: scored.append((score,e))
+    return [e for _,e in sorted(scored,key=lambda x:x[0],reverse=True)[:max_edges]]

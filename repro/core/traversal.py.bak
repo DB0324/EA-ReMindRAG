@@ -1,0 +1,38 @@
+from __future__ import annotations
+import numpy as np
+from .memory_replay import replay_edges
+
+class GraphRetriever:
+    def __init__(self, graph, embedder, max_hops=10, seed_count=2, memory_threshold=0.0):
+        self.graph,self.embedder=graph,embedder; self.max_hops=max_hops; self.seed_count=seed_count; self.memory_threshold=memory_threshold
+        self.nodes={n['id']:n for n in graph.get('nodes',[])}; self.edges=graph.get('edges',[])
+        self.adj={k:[] for k in self.nodes}
+        for e in self.edges: self.adj.setdefault(e['source'],[]).append(e)
+    def retrieve(self, query, use_memory=True):
+        q=self.embedder.query(query); scored=[]
+        for n in self.nodes.values():
+            v=np.asarray(n.get('embedding',[]),dtype=np.float32)
+            if len(v): scored.append((float(np.dot(q,v)),n))
+        seeds=[n for _,n in sorted(scored,key=lambda x:x[0],reverse=True)[:self.seed_count]]
+        selected=[]; visited=set(); frontier=list(seeds); replayed=[]
+        if use_memory: replayed=replay_edges(self.graph,q,self.memory_threshold)
+        for e in replayed:
+            if e['id'] not in {x['id'] for x in selected}: selected.append(e)
+            frontier.extend([self.nodes.get(e['source']),self.nodes.get(e['target'])])
+        for _ in range(self.max_hops):
+            if not frontier: break
+            node=frontier.pop(0)
+            if not node or node['id'] in visited: continue
+            visited.add(node['id'])
+            for e in sorted(self.adj.get(node['id'],[]), key=lambda x: float(np.dot(np.asarray(x.get('embedding',[]),dtype=np.float32),q)) if x.get('embedding') else 0, reverse=True):
+                if e not in selected: selected.append(e)
+                other=self.nodes.get(e['target'])
+                if other and other['id'] not in visited: frontier.append(other)
+        chunk_ids={e['target'] for e in selected if e['type']=='connection'}
+        # Anchor/entity seeds can directly expose their attached chunks.
+        for e in self.edges:
+            if e['type']=='connection' and e['source'] in visited: chunk_ids.add(e['target'])
+        chunks=[c for c in self.graph.get('chunks',[]) if c['id'] in chunk_ids]
+        if not chunks:
+            chunks=sorted(self.graph.get('chunks',[]), key=lambda c: float(np.dot(q,np.asarray(c.get('embedding',[]),dtype=np.float32))), reverse=True)[:self.seed_count]
+        return {'chunks':chunks,'edges':selected,'seed_nodes':[n['id'] for n in seeds],'replayed_edges':replayed,'query_vector':q}

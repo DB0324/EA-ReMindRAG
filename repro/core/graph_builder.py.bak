@@ -1,0 +1,55 @@
+from __future__ import annotations
+import hashlib, re
+import numpy as np
+from .embeddings import EmbeddingModel
+
+_STOP = {'the','a','an','and','or','of','to','in','on','for','with','by','is','was','were','as','at','from','that','this','which','who','what','where','when','how'}
+
+def _entities(text):
+    # Preserve multiword proper names and salient noun phrases when no extraction LLM is available.
+    found = []
+    for m in re.findall(r"\b(?:[A-Z][\w'-]*\s+){0,3}[A-Z][\w'-]*\b", text):
+        x = re.sub(r'\s+', ' ', m).strip(' ,.;:')
+        if x.lower() not in _STOP and len(x) > 1: found.append(x)
+    for x in re.findall(r"\b[A-Za-z][A-Za-z0-9'-]{3,}\b", text):
+        if x.lower() not in _STOP and x.lower() not in {y.lower() for y in found}:
+            found.append(x)
+    return found[:24]
+
+def _relation(a, b, text):
+    words = re.findall(r"\b\w+\b", text.lower())
+    return 'related to' if not words else ' '.join(words[max(0, len(words)//3):max(0, len(words)//3)+4])
+
+def build_graph(row, embedder=None, synonym_threshold=.7):
+    emb = embedder or EmbeddingModel()
+    chunks=[]; nodes=[]; edges=[]; seen={}; entity_vectors={}
+    for ci,(title,sents) in enumerate(row.get('context', [])):
+        for si,sentence in enumerate(sents):
+            cid = str(len(chunks)); text = f'{title}: {sentence}'
+            c = {'id':cid,'title':title,'sentence_index':si,'text':text,'embedding':emb.encode(text).tolist()}
+            chunks.append(c)
+            anchor=f'anchor-{cid}'
+            nodes.append({'id':anchor,'type':'anchor','label':title,'embedding':emb.encode(title+' '+sentence).tolist()})
+            nodes.append({'id':cid,'type':'chunk','label':text})
+            edges.append({'id':f'{anchor}_{cid}','source':anchor,'target':cid,'type':'connection','label':'contains','embedding':np.zeros(emb.dimension,dtype=np.float32).tolist()})
+            ents=[]
+            for e in _entities(sentence):
+                key=e.lower()
+                existing=seen.get(key)
+                vector=emb.encode(e)
+                if existing is None and entity_vectors:
+                    best_id,best_score=max(((eid,float(np.dot(vector,v))) for eid,v in entity_vectors.items()), key=lambda x:x[1])
+                    if best_score >= synonym_threshold: existing=best_id
+                if existing is None:
+                    eid='entity-'+hashlib.sha1(key.encode()).hexdigest()[:12]; seen[key]=eid; entity_vectors[eid]=vector
+                    nodes.append({'id':eid,'type':'entity','label':e,'embedding':vector.tolist()}); existing=eid
+                else:
+                    seen[key]=existing
+                ents.append((existing,e))
+                rid=f'{existing}_{anchor}'
+                if not any(x['id']==rid for x in edges): edges.append({'id':rid,'source':existing,'target':anchor,'type':'relation','label':_relation(e,sentence,text),'embedding':np.zeros(emb.dimension,dtype=np.float32).tolist()})
+    # Context backbone is part of the upstream graph.
+    for i in range(len(chunks)-1):
+        a,b=f'anchor-{i}',f'anchor-{i+1}'
+        edges.append({'id':f'{a}_{b}','source':a,'target':b,'type':'relation','label':'next contextual chunk','embedding':np.zeros(emb.dimension,dtype=np.float32).tolist()})
+    return {'schema_version':2,'example_id':row['_id'],'chunks':chunks,'nodes':nodes,'edges':edges,'dimension':emb.dimension,'memory':{}}

@@ -1,0 +1,615 @@
+{
+  "original_sample_size": 100,
+  "evaluated_sample_size": 99,
+  "coverage": 0.99,
+  "total_predictions": 693,
+  "included": [
+    {
+      "original_index": 0,
+      "analysis_index": 0,
+      "id": "5a7cd8da55429909bec76845"
+    },
+    {
+      "original_index": 1,
+      "analysis_index": 1,
+      "id": "5a84d80c5542992a431d1ab5"
+    },
+    {
+      "original_index": 2,
+      "analysis_index": 2,
+      "id": "5a7b542455429927d897bf92"
+    },
+    {
+      "original_index": 3,
+      "analysis_index": 3,
+      "id": "5a7a455c5542994f819ef1a7"
+    },
+    {
+      "original_index": 4,
+      "analysis_index": 4,
+      "id": "5ab96ecb5542996be20204e6"
+    },
+    {
+      "original_index": 5,
+      "analysis_index": 5,
+      "id": "5ab29caa554299545a2cf9d3"
+    },
+    {
+      "original_index": 6,
+      "analysis_index": 6,
+      "id": "5a7af74e55429931da12c9b5"
+    },
+    {
+      "original_index": 7,
+      "analysis_index": 7,
+      "id": "5a81ebee554299676cceb16d"
+    },
+    {
+      "original_index": 8,
+      "analysis_index": 8,
+      "id": "5a75462d5542996c70cfaed3"
+    },
+    {
+      "original_index": 9,
+      "analysis_index": 9,
+      "id": "5ade8f5955429975fa854f10"
+    },
+    {
+      "original_index": 10,
+      "analysis_index": 10,
+      "id": "5ae0fd9655429920d5234264"
+    },
+    {
+      "original_index": 11,
+      "analysis_index": 11,
+      "id": "5ae1ee6d5542997283cd22fd"
+    },
+    {
+      "original_index": 12,
+      "analysis_index": 12,
+      "id": "5a7c99705542990527d554de"
+    },
+    {
+      "original_index": 13,
+      "analysis_index": 13,
+      "id": "5adddb415542992200553b61"
+    },
+    {
+      "original_index": 14,
+      "analysis_index": 14,
+      "id": "5a8ef1e35542995a26add57a"
+    },
+    {
+      "original_index": 15,
+      "analysis_index": 15,
+      "id": "5a7b81715542997c3ec971d4"
+    },
+    {
+      "original_index": 16,
+      "analysis_index": 16,
+      "id": "5ab7b0575542992aa3b8c83d"
+    },
+    {
+      "original_index": 17,
+      "analysis_index": 17,
+      "id": "5abcffc2554299700f9d7951"
+    },
+    {
+      "original_index": 18,
+      "analysis_index": 18,
+      "id": "5adfb60655429942ec259b08"
+    },
+    {
+      "original_index": 19,
+      "analysis_index": 19,
+      "id": "5a7b7bed5542997c3ec971bc"
+    },
+    {
+      "original_index": 20,
+      "analysis_index": 20,
+      "id": "5a88dcf9554299206df2b383"
+    },
+    {
+      "original_index": 21,
+      "analysis_index": 21,
+      "id": "5ae531ee5542990ba0bbb1ff"
+    },
+    {
+      "original_index": 22,
+      "analysis_index": 22,
+      "id": "5ac5382c5542996feb3fea43"
+    },
+    {
+      "original_index": 23,
+      "analysis_index": 23,
+      "id": "5abde0655542991f6610608b"
+    },
+    {
+      "original_index": 24,
+      "analysis_index": 24,
+      "id": "5a85e57a5542994c784ddbb1"
+    },
+    {
+      "original_index": 25,
+      "analysis_index": 25,
+      "id": "5a7302b75542991f9a20c5fd"
+    },
+    {
+      "original_index": 26,
+      "analysis_index": 26,
+      "id": "5a7f97c05542995d8a8ddeb0"
+    },
+    {
+      "original_index": 27,
+      "analysis_index": 27,
+      "id": "5a8c5b635542996e8ac88a75"
+    },
+    {
+      "original_index": 29,
+      "analysis_index": 28,
+      "id": "5ac1b3a75542994ab5c67dd2"
+    },
+    {
+      "original_index": 30,
+      "analysis_index": 29,
+      "id": "5a8fc0065542997ba9cb3318"
+    },
+    {
+      "original_index": 31,
+      "analysis_index": 30,
+      "id": "5a8ba67755429971feec4748"
+    },
+    {
+      "original_index": 32,
+      "analysis_index": 31,
+      "id": "5ac1928655429964131be234"
+    },
+    {
+      "original_index": 33,
+      "analysis_index": 32,
+      "id": "5a7624b85542992db947372c"
+    },
+    {
+      "original_index": 34,
+      "analysis_index": 33,
+      "id": "5a8b40b055429949d91db50c"
+    },
+    {
+      "original_index": 35,
+      "analysis_index": 34,
+      "id": "5ae1305b55429901ffe4add6"
+    },
+    {
+      "original_index": 36,
+      "analysis_index": 35,
+      "id": "5a8b50475542997f31a41cd4"
+    },
+    {
+      "original_index": 37,
+      "analysis_index": 36,
+      "id": "5ab3c470554299233954ffa1"
+    },
+    {
+      "original_index": 38,
+      "analysis_index": 37,
+      "id": "5ab819065542995dae37ea3c"
+    },
+    {
+      "original_index": 39,
+      "analysis_index": 38,
+      "id": "5abd0077554299700f9d7954"
+    },
+    {
+      "original_index": 40,
+      "analysis_index": 39,
+      "id": "5aba3e3355429901930fa78c"
+    },
+    {
+      "original_index": 41,
+      "analysis_index": 40,
+      "id": "5ae129115542990adbacf722"
+    },
+    {
+      "original_index": 42,
+      "analysis_index": 41,
+      "id": "5ae55e6855429960a22e02d0"
+    },
+    {
+      "original_index": 43,
+      "analysis_index": 42,
+      "id": "5a9030ef5542995651fb50e4"
+    },
+    {
+      "original_index": 44,
+      "analysis_index": 43,
+      "id": "5a81624d5542995ce29dcbf1"
+    },
+    {
+      "original_index": 45,
+      "analysis_index": 44,
+      "id": "5abcefc45542993a06baf9b4"
+    },
+    {
+      "original_index": 46,
+      "analysis_index": 45,
+      "id": "5adcf2b55542992c1e3a24cd"
+    },
+    {
+      "original_index": 47,
+      "analysis_index": 46,
+      "id": "5ac3c1585542995ef918c21d"
+    },
+    {
+      "original_index": 48,
+      "analysis_index": 47,
+      "id": "5a8c66db554299585d9e3683"
+    },
+    {
+      "original_index": 49,
+      "analysis_index": 48,
+      "id": "5abd0097554299700f9d7956"
+    },
+    {
+      "original_index": 50,
+      "analysis_index": 49,
+      "id": "5ae762985542995703ce8c04"
+    },
+    {
+      "original_index": 51,
+      "analysis_index": 50,
+      "id": "5adfd0d455429942ec259b4d"
+    },
+    {
+      "original_index": 52,
+      "analysis_index": 51,
+      "id": "5ac311925542995ef918c0de"
+    },
+    {
+      "original_index": 53,
+      "analysis_index": 52,
+      "id": "5abfcdb55542993fe9a41e7b"
+    },
+    {
+      "original_index": 54,
+      "analysis_index": 53,
+      "id": "5ae12aa6554299422ee99617"
+    },
+    {
+      "original_index": 55,
+      "analysis_index": 54,
+      "id": "5a8afa4d55429949d91db44c"
+    },
+    {
+      "original_index": 56,
+      "analysis_index": 55,
+      "id": "5adfd2f255429925eb1afaa5"
+    },
+    {
+      "original_index": 57,
+      "analysis_index": 56,
+      "id": "5abe9cc95542993f32c2a184"
+    },
+    {
+      "original_index": 58,
+      "analysis_index": 57,
+      "id": "5a8492ab5542992a431d1a5b"
+    },
+    {
+      "original_index": 59,
+      "analysis_index": 58,
+      "id": "5a7c2f145542996dd594b8b4"
+    },
+    {
+      "original_index": 60,
+      "analysis_index": 59,
+      "id": "5a8b3e985542995d1e6f131c"
+    },
+    {
+      "original_index": 61,
+      "analysis_index": 60,
+      "id": "5ac275e755429921a00aaf81"
+    },
+    {
+      "original_index": 62,
+      "analysis_index": 61,
+      "id": "5ae773eb5542997b22f6a777"
+    },
+    {
+      "original_index": 63,
+      "analysis_index": 62,
+      "id": "5abbdb9a55429931dba145ad"
+    },
+    {
+      "original_index": 64,
+      "analysis_index": 63,
+      "id": "5a75e67f55429976ec32bc8b"
+    },
+    {
+      "original_index": 65,
+      "analysis_index": 64,
+      "id": "5ab3b50055429969a97a818c"
+    },
+    {
+      "original_index": 66,
+      "analysis_index": 65,
+      "id": "5ae55b8255429908b63265ef"
+    },
+    {
+      "original_index": 67,
+      "analysis_index": 66,
+      "id": "5a886886554299206df2b258"
+    },
+    {
+      "original_index": 68,
+      "analysis_index": 67,
+      "id": "5a89a82c5542993b751ca973"
+    },
+    {
+      "original_index": 69,
+      "analysis_index": 68,
+      "id": "5a7a6ec05542990783324f49"
+    },
+    {
+      "original_index": 70,
+      "analysis_index": 69,
+      "id": "5a776bc855429966f1a36d3a"
+    },
+    {
+      "original_index": 71,
+      "analysis_index": 70,
+      "id": "5ae2d8fb55429928c42394fa"
+    },
+    {
+      "original_index": 72,
+      "analysis_index": 71,
+      "id": "5a7b88a85542995eb53be954"
+    },
+    {
+      "original_index": 73,
+      "analysis_index": 72,
+      "id": "5ab484415542990594ba9c44"
+    },
+    {
+      "original_index": 74,
+      "analysis_index": 73,
+      "id": "5ae5d82f554299546bf82f9a"
+    },
+    {
+      "original_index": 75,
+      "analysis_index": 74,
+      "id": "5a8f43555542992414482a21"
+    },
+    {
+      "original_index": 76,
+      "analysis_index": 75,
+      "id": "5abfc8675542993fe9a41e52"
+    },
+    {
+      "original_index": 77,
+      "analysis_index": 76,
+      "id": "5a774e415542994aec3b7280"
+    },
+    {
+      "original_index": 78,
+      "analysis_index": 77,
+      "id": "5a78db8055429970f5fffdb2"
+    },
+    {
+      "original_index": 79,
+      "analysis_index": 78,
+      "id": "5a711bb55542994082a3e597"
+    },
+    {
+      "original_index": 80,
+      "analysis_index": 79,
+      "id": "5ae7739c5542997b22f6a775"
+    },
+    {
+      "original_index": 81,
+      "analysis_index": 80,
+      "id": "5ab36c3f55429969a97a8146"
+    },
+    {
+      "original_index": 82,
+      "analysis_index": 81,
+      "id": "5a72f45a5542992359bc31e6"
+    },
+    {
+      "original_index": 83,
+      "analysis_index": 82,
+      "id": "5a80e47d55429938b6142238"
+    },
+    {
+      "original_index": 84,
+      "analysis_index": 83,
+      "id": "5ab3d1b85542992ade7c6eba"
+    },
+    {
+      "original_index": 85,
+      "analysis_index": 84,
+      "id": "5ac375495542995ef918c1a3"
+    },
+    {
+      "original_index": 86,
+      "analysis_index": 85,
+      "id": "5ae64ba755429929b0807b25"
+    },
+    {
+      "original_index": 87,
+      "analysis_index": 86,
+      "id": "5ae2fffe55429928c423959c"
+    },
+    {
+      "original_index": 88,
+      "analysis_index": 87,
+      "id": "5a81dbfc55429903bc27b9f2"
+    },
+    {
+      "original_index": 89,
+      "analysis_index": 88,
+      "id": "5ade02d05542997545bbbe0d"
+    },
+    {
+      "original_index": 90,
+      "analysis_index": 89,
+      "id": "5adbda2755429944faac2385"
+    },
+    {
+      "original_index": 91,
+      "analysis_index": 90,
+      "id": "5abc25b6554299700f9d77f9"
+    },
+    {
+      "original_index": 92,
+      "analysis_index": 91,
+      "id": "5abdc0ad55429933744ab81b"
+    },
+    {
+      "original_index": 93,
+      "analysis_index": 92,
+      "id": "5ab828f25542992aa3b8c8a3"
+    },
+    {
+      "original_index": 94,
+      "analysis_index": 93,
+      "id": "5a8911ad554299515336129c"
+    },
+    {
+      "original_index": 95,
+      "analysis_index": 94,
+      "id": "5a8ba0855542995d1e6f1427"
+    },
+    {
+      "original_index": 96,
+      "analysis_index": 95,
+      "id": "5ab91e3255429916710eb117"
+    },
+    {
+      "original_index": 97,
+      "analysis_index": 96,
+      "id": "5a8f25ed5542997ba9cb31f0"
+    },
+    {
+      "original_index": 98,
+      "analysis_index": 97,
+      "id": "5a7571835542992db9473669"
+    },
+    {
+      "original_index": 99,
+      "analysis_index": 98,
+      "id": "5ade881f5542992fa25da7af"
+    }
+  ],
+  "excluded": [
+    {
+      "index": 28,
+      "id": "5ab1cdf8554299722f9b4c84"
+    }
+  ],
+  "index_mapping": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 5,
+    "6": 6,
+    "7": 7,
+    "8": 8,
+    "9": 9,
+    "10": 10,
+    "11": 11,
+    "12": 12,
+    "13": 13,
+    "14": 14,
+    "15": 15,
+    "16": 16,
+    "17": 17,
+    "18": 18,
+    "19": 19,
+    "20": 20,
+    "21": 21,
+    "22": 22,
+    "23": 23,
+    "24": 24,
+    "25": 25,
+    "26": 26,
+    "27": 27,
+    "29": 28,
+    "30": 29,
+    "31": 30,
+    "32": 31,
+    "33": 32,
+    "34": 33,
+    "35": 34,
+    "36": 35,
+    "37": 36,
+    "38": 37,
+    "39": 38,
+    "40": 39,
+    "41": 40,
+    "42": 41,
+    "43": 42,
+    "44": 43,
+    "45": 44,
+    "46": 45,
+    "47": 46,
+    "48": 47,
+    "49": 48,
+    "50": 49,
+    "51": 50,
+    "52": 51,
+    "53": 52,
+    "54": 53,
+    "55": 54,
+    "56": 55,
+    "57": 56,
+    "58": 57,
+    "59": 58,
+    "60": 59,
+    "61": 60,
+    "62": 61,
+    "63": 62,
+    "64": 63,
+    "65": 64,
+    "66": 65,
+    "67": 66,
+    "68": 67,
+    "69": 68,
+    "70": 69,
+    "71": 70,
+    "72": 71,
+    "73": 72,
+    "74": 73,
+    "75": 74,
+    "76": 75,
+    "77": 76,
+    "78": 77,
+    "79": 78,
+    "80": 79,
+    "81": 80,
+    "82": 81,
+    "83": 82,
+    "84": 83,
+    "85": 84,
+    "86": 85,
+    "87": 86,
+    "88": 87,
+    "89": 88,
+    "90": 89,
+    "91": 90,
+    "92": 91,
+    "93": 92,
+    "94": 93,
+    "95": 94,
+    "96": 95,
+    "97": 96,
+    "98": 97,
+    "99": 98
+  },
+  "exclusion_reason": "Generation length failure",
+  "analysis": "Complete-case paired evaluation",
+  "index_remapping": "Analysis only",
+  "original_records_modified": false,
+  "replacement_questions": 0
+}

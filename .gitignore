@@ -1,0 +1,67 @@
+artifacts/data/raw/*
+artifacts/data/prepared/*
+artifacts/graphs/*
+artifacts/runs/*
+artifacts/reports/*
+*.jsonl
+__pycache__/
+.env
+
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Model weights and caches
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.bin
+.cache/
+models/
+
+# Database files
+*.sqlite
+*.sqlite3
+*.db
+chroma_data/
+*_incomplete_*/
+
+# Temporary runtime files
+*.pid
+.lock
+*.tmp
+
+# Raw experimental artifacts
+/artifacts/
+
+# Unmodified upstream reference repository
+/references/ReMindRAG_official/
+
+# Local backups
+.gitignore.original
+*.before_*
+
+# External reference repositories
+/references/ReMindRAG_local/
+/references/ReMindRAG_official/
+/references/nltk_resources/
+
+# Preserve only selected experimental results
+/artifacts/
+
+/README.md.original

@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-02T12:18:58.198075+05:30",
+  "reason": "Q22 empty entity crash and redundant embedding computation",
+  "completed_before_migration": [
+    {
+      "id": "5a7cd8da55429909bec76845",
+      "index": 0,
+      "record_sha256": "ce1e2ef6045173dba90f8380b73481cc939293ac5149b2692ab4f9bc748c968c"
+    },
+    {
+      "id": "5a84d80c5542992a431d1ab5",
+      "index": 1,
+      "record_sha256": "ba24b4caf5fc7a3d88a7bcef6989526a41633f81e4cb519e2c0f5e169b69f7a1"
+    },
+    {
+      "id": "5a7b542455429927d897bf92",
+      "index": 2,
+      "record_sha256": "fbae31dd8316ecd661997ce24dee035013e7acd5297bac41ead91e5449346621"
+    },
+    {
+      "id": "5a7a455c5542994f819ef1a7",
+      "index": 3,
+      "record_sha256": "00e019e6b42460997b0c1d1bbf0cc4ee203661b8bd836e8627dc27e230669e7d"
+    },
+    {
+      "id": "5ab96ecb5542996be20204e6",
+      "index": 4,
+      "record_sha256": "639a418aafc10810ed4853e5b47a26242c6e2097a2d512e07a8a73e03d18c882"
+    },
+    {
+      "id": "5ab29caa554299545a2cf9d3",
+      "index": 5,
+      "record_sha256": "3e27c94c3956bd2771ca54b946d2c9d200be629467b90ab93646fa3efd94786c"
+    },
+    {
+      "id": "5a7af74e55429931da12c9b5",
+      "index": 6,
+      "record_sha256": "3c1eae61354206b0fc266bd3a9c5054bab3b4dc0ea1e734adb60d46d4def49f1"
+    },
+    {
+      "id": "5a81ebee554299676cceb16d",
+      "index": 7,
+      "record_sha256": "a2010abec906d6001426e8bcc50bbb45e5a230e15a629c23ddccce27d9af3c11"
+    },
+    {
+      "id": "5a75462d5542996c70cfaed3",
+      "index": 8,
+      "record_sha256": "c101a03c9ef8d02af47f7674eb366dfe813ea742de90db40d40fb56a1417a1c7"
+    },
+    {
+      "id": "5ade8f5955429975fa854f10",
+      "index": 9,
+      "record_sha256": "1618bd85da96c07a78fff1c347d500654bdbeee5a9372237276ae3e41d193fa9"
+    },
+    {
+      "id": "5ae0fd9655429920d5234264",
+      "index": 10,
+      "record_sha256": "00e4eb8b49399a0db23a1dad72c1e9fd1f743ced0c8deb1f3f2979075bd9b72c"
+    },
+    {
+      "id": "5ae1ee6d5542997283cd22fd",
+      "index": 11,
+      "record_sha256": "3838a0d7e5cfe1d1ea6a5246bd4e58fd3592c633139a06b18ffbfe2d083ad195"
+    },
+    {
+      "id": "5a7c99705542990527d554de",
+      "index": 12,
+      "record_sha256": "5407bc99ef6bf8b14be54ae62b6814ac5280c96e0c932529113aff022e9ea60a"
+    },
+    {
+      "id": "5adddb415542992200553b61",
+      "index": 13,
+      "record_sha256": "6700fb26063220a647ce21a844724d457fe9d403bc30e1ffd675cf3513e736f9"
+    },
+    {
+      "id": "5a8ef1e35542995a26add57a",
+      "index": 14,
+      "record_sha256": "ba8b15939770fc976b059e91eab64186fc5834ffae687460beb7a006d91d49ce"
+    },
+    {
+      "id": "5a7b81715542997c3ec971d4",
+      "index": 15,
+      "record_sha256": "c9cfba024a760dbb77ebf5e61b1ea3af4988ba64044df2e1040532d06f0eb267"
+    },
+    {
+      "id": "5ab7b0575542992aa3b8c83d",
+      "index": 16,
+      "record_sha256": "896f0c4a799db975f3128b26f2c465985d31a1b5d408a628edcf76dc425c63fc"
+    },
+    {
+      "id": "5abcffc2554299700f9d7951",
+      "index": 17,
+      "record_sha256": "04a3faf0919d8bb94cf4f4ce78db2ab042d0eecd3ad3a8fa301dffaf15e8a164"
+    },
+    {
+      "id": "5adfb60655429942ec259b08",
+      "index": 18,
+      "record_sha256": "ed505864ff88b4494910f3a14f1c6b1c9d498c91e172515a6ed1796e4a87c3b0"
+    },
+    {
+      "id": "5a7b7bed5542997c3ec971bc",
+      "index": 19,
+      "record_sha256": "eef63701a08d97f34a46f3bcbcc26a0d0433bcc92f47971968d70f90f14dbf16"
+    },
+    {
+      "id": "5a88dcf9554299206df2b383",
+      "index": 20,
+      "record_sha256": "2d4e95348dac2f4f1dc3463de58c3418c054afd89039cdca82483b57b91e3bf2"
+    },
+    {
+      "id": "5ae531ee5542990ba0bbb1ff",
+      "index": 21,
+      "record_sha256": "d889e8d4201d9f89d932e5634417156ef77957acac0b934a623fb70f2f7575ae"
+    }
+  ],
+  "changes": [
+    {
+      "file": "/home/student/Dhara-Mtech/My_Projects/ReMindRAG/references/ReMindRAG_local/ReMindRag/database/chromaDB.py",
+      "previous_sha256": "391bc6873cf2f3e4cfd44a667e5971eb6b6ee71b8606b28f1841add43a313bb1",
+      "new_sha256": "00704ba8f4c88a63687b65681e9a23142d93820b9cb41309ea4964f3d5eba897",
+      "backup": "/home/student/Dhara-Mtech/My_Projects/ReMindRAG/references/ReMindRAG_local/ReMindRag/database/chromaDB.py.before_entity_validation"
+    },
+    {
+      "file": "/home/student/Dhara-Mtech/My_Projects/ReMindRAG/references/ReMindRAG_local/ReMindRag/embeddings/hg_sentence_transformers.py",
+      "previous_sha256": "f3e8672a8af04933f4977720fdde547f904a50fdb3b96747fd1eb6d74231a441",
+      "new_sha256": "16ec36e84e2f81a0dcabfe3aec25fbcc931e6d39f2a82126ee5200bebe5f2f60",
+      "backup": "/home/student/Dhara-Mtech/My_Projects/ReMindRAG/references/ReMindRAG_local/ReMindRag/embeddings/hg_sentence_transformers.py.before_embedding_cache"
+    }
+  ],
+  "runtime_settings": {
+    "HF_HUB_OFFLINE": 1,
+    "TRANSFORMERS_OFFLINE": 1,
+    "cpu_threads": 4,
+    "ollama_timeout_seconds": 600
+  },
+  "dataset_changed": false,
+  "ranking_parameters_changed": false,
+  "reinforcement_equations_changed": false,
+  "mixed_implementation_versions": true
+}

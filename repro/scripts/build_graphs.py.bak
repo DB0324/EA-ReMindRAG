@@ -1,0 +1,22 @@
+from __future__ import annotations
+import argparse, json, hashlib
+from pathlib import Path
+from repro.config import load_config, config_hash
+from repro.state import MemorySnapshot, atomic_json
+from repro.core.embeddings import EmbeddingModel
+from repro.core.graph_builder import build_graph
+
+def chunks(row):
+    return [{'title':title,'sentence_index':i,'text':f'{title}: {s}'} for title,sents in row['context'] for i,s in enumerate(sents)]
+
+def main():
+    ap=argparse.ArgumentParser(); ap.add_argument('--config',required=True); ap.add_argument('--split',choices=['pilot','main'],default='pilot'); args=ap.parse_args(); cfg=load_config(args.config)
+    root=Path(cfg['_root']); data=json.loads((root/'artifacts/data/prepared'/f'{args.split}.json').read_text()); base=root/'artifacts/graphs'; base.mkdir(parents=True,exist_ok=True)
+    emb=EmbeddingModel(cfg.get('embedding',{}).get('name','nomic-ai/nomic-embed-text-v2-moe'),cfg.get('embedding',{}).get('device','cpu'))
+    for row in data:
+        key=hashlib.sha256((row['_id']+config_hash(cfg)).encode()).hexdigest()[:16]; target=base/key/'pristine'; target.mkdir(parents=True,exist_ok=True)
+        graph=build_graph(row,emb,cfg.get('rag',{}).get('synonym_threshold',.7)); graph.update({'graph_key':key,'config_hash':config_hash(cfg)})
+        atomic_json(target/'graph.json',graph); MemorySnapshot(target).commit({'edges':{},'events':[]})
+        atomic_json(target/'manifest.json',{'status':'complete','graph_key':key,'example_id':row['_id'],'node_count':len(graph['nodes']),'edge_count':len(graph['edges']),'embedding_dimension':graph['dimension']})
+    print(f'Built {len(data)} ReMindRAG graphs for {args.split}; dimension={emb.dimension}')
+if __name__=='__main__': main()

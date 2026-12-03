@@ -1,0 +1,37 @@
+from __future__ import annotations
+import hashlib, re
+import numpy as np
+
+class EmbeddingModel:
+    """Nomic compatible embedding facade with a deterministic offline fallback."""
+    def __init__(self, name='nomic-ai/nomic-embed-text-v2-moe', device='cpu', dimension=768):
+        self.name, self.device, self.dimension = name, device, int(dimension)
+        self._model = None
+        try:
+            import os
+            if os.getenv('REMINDRAG_USE_LOCAL_EMBEDDING','0') != '1':
+                raise RuntimeError('offline embedding fallback')
+            from sentence_transformers import SentenceTransformer
+            self._model = SentenceTransformer(name, device=device, trust_remote_code=True)
+            self.dimension = int(self._model.get_sentence_embedding_dimension())
+        except Exception:
+            self._model = None
+    def encode(self, texts):
+        one = isinstance(texts, str); values = [texts] if one else list(texts)
+        if self._model is not None:
+            arr = np.asarray(self._model.encode(values, normalize_embeddings=True), dtype=np.float32)
+        else:
+            arr = np.stack([self._hash_vector(x) for x in values]).astype(np.float32)
+        return arr[0] if one else arr
+    def _hash_vector(self, text):
+        vec = np.zeros(self.dimension, dtype=np.float32)
+        toks = re.findall(r"[\w]+", str(text).lower())
+        for tok in toks:
+            digest = hashlib.blake2b(tok.encode(), digest_size=16).digest()
+            for off in (0, 4, 8, 12):
+                idx = int.from_bytes(digest[off:off+4], 'little') % self.dimension
+                vec[idx] += 1.0 if digest[off] & 1 else -1.0
+        norm = np.linalg.norm(vec)
+        return vec / norm if norm else vec
+    def query(self, text):
+        return np.asarray(self.encode(text), dtype=np.float32)

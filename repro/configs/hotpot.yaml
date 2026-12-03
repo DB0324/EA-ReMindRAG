@@ -1,0 +1,41 @@
+seed: 123
+paths:
+  root: .
+  raw_data: artifacts/data/raw/hotpot_dev_distractor_v1.json
+  prepared_data: artifacts/data/prepared
+model:
+  base_url: http://127.0.0.1:11434/v1
+  name: remindrag-qwen14b:latest
+  api_key_env: OLLAMA_API_KEY
+  provider: ollama
+  temperature: 0
+  enable_thinking: false
+  num_ctx: 8192
+  seed: 123
+judge:
+  base_url: https://api.groq.com/openai/v1
+  name: openai/gpt-oss-120b
+  api_key_env: GROQ_API_KEY
+  temperature: 0
+embedding:
+  name: nomic-ai/nomic-embed-text-v2-moe
+  device: cpu
+  use_model: true
+  chunk_tokens: 750
+  context_sentence: 0
+rag:
+  edge_weight_coefficient: 0.1
+  strong_connection_threshold: 0.55
+  synonym_threshold: 0.7
+  max_jumps: 10
+  max_split_question_num: 1
+  search_key_nums: 2
+  force_do_rag: true
+experiment:
+  memory_rounds: 3
+  parallel: 1
+  retries: 3
+  resume: true
+  pilot_size: 10
+  main_size: 100
+implementation_version: semantic_graph_v3
